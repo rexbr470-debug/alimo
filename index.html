@@ -112,8 +112,8 @@ body{background:transparent}html{background:#060608}
     <div class="min-h-[45vh] grid place-items-center">
       <div class="text-center">
         <h1 class="num block text-6xl md:text-7xl font-black" style="font-family:Cairo">3limooo</h1>
-        <p class="text-2xl font-bold mt-3">منور يا <span class="who text-red-400"></span></p>
-        <p class="text-zinc-400 mt-2 mb-6">الكورة والجيمنج والسهرة كلها هنا.</p>
+        <p class="text-2xl font-bold mt-3" id="welcome">منور يا <span class="who text-red-400"></span></p>
+        <p class="text-zinc-400 mt-2 mb-6" id="tagline">الكورة والجيمنج والسهرة كلها هنا.</p>
         <div class="flex flex-wrap gap-3 justify-center">
           <a class="btn !px-6 !py-3" href="https://discord.gg/alimo" target="_blank" rel="noopener">دخول الديسكورد</a>
           <a class="btn ghost !px-6 !py-3" href="#rooms">استعراض الرومات</a>
@@ -229,7 +229,7 @@ function render(){
   document.querySelectorAll('.who').forEach(e => e.textContent = name || 'زائر');
   $('count').textContent = members(0).length;
   $('drop').innerHTML = name ? members(0).map(m => `<p>${row(m)}</p>`).join('') || 'الروم فاضي' : lock;
-  $('tabs').innerHTML = ['الكل','FRIST ALIMO','COMMUNITY ALIMO','VOICES ALIMO','حبايب عليمو']
+  $('tabs').innerHTML = ['الكل', ...new Set(ROOMS.map(r => r[1]))]
     .map(t => `<button class="btn !py-1 ${t===tab?'':'ghost'}" data-a="tab" data-v="${t}">${t}</button>`).join('');
   const q = $('q').value.trim().toLowerCase(), type = $('type').value;
   $('grid').innerHTML = ROOMS.map((r,i) => {
@@ -391,23 +391,43 @@ $('player').addEventListener('click', e => {
 </script>
 <script>
 // ربط الموقع بالبوت
+const shown = {};
+function apply(d) {
+  const c = d.site, set = (sel, key, fn) => { if (c[key]) document.querySelectorAll(sel).forEach(fn || (e => e.textContent = c[key])) };
+  set('h1, header a.num', 'title', e => e.lastChild.textContent = c.title);
+  set('#tagline', 'tagline'); set('#about p', 'about');
+  set('#welcome', 'welcome', e => { e.firstChild.textContent = c.welcome + ' ' });
+  set('a[href*="discord.gg"]', 'discord', e => e.href = c.discord);
+  set('a[href*="whatsapp.com"]', 'whatsapp', e => e.href = c.whatsapp);
+  const nums = document.querySelectorAll('dl dd');
+  if (nums.length > 1) { nums[0].textContent = d.total; nums[1].textContent = d.boosts }
+  for (const [n, v] of Object.entries(d.media)) {
+    if (shown[n] === v) continue; shown[n] = v;
+    const url = `/api/media/${n}?v=${v}`;
+    if (n === 'logo') { const i = document.querySelector('.logo img'); if (i) i.src = url }
+    else if (n === 'background') $('bg').style.backgroundImage = `url("${url}")`;
+    else { const fig = $('gallery').children[n.slice(5) - 1], img = new Image(); img.alt = n; img.src = url;
+      fig.replaceChildren(img); fig.onclick = () => { $('zoom').firstElementChild.src = url; $('zoom').classList.remove('hidden') } }
+  }
+}
 async function live() {
   try {
     const r = await fetch('/api/public'); if (!r.ok) return;
-    const d = await r.json(); if (!d.rooms.length) return;
+    const d = await r.json();
+    const main = x => /marathon/i.test(x.name.normalize('NFKC'));
+    d.rooms.sort((a, b) => main(b) - main(a) || b.voice - a.voice || b.members.length - a.members.length);
+    apply(d);
     if (!$('liveCss')) document.head.insertAdjacentHTML('beforeend', '<style id="liveCss">[data-a=add],[data-a=del],[data-a=run]{display:none}</style>');
-    d.rooms.sort((a, b) => /marathon/i.test(b.name) - /marathon/i.test(a.name));
-    ROOMS.length = sessions.length = 0;
+    ROOMS.length = sessions.length = MEMBERS.length = 0;
     for (const k in lists) delete lists[k];
-    MEMBERS.length = 0;
     d.rooms.forEach(c => {
       const n = esc(c.name);
-      ROOMS.push([n, esc(c.category), c.voice ? 'voice' : 'text', c.members.length ? 'LIVE' : '', false, `https://discord.com/channels/${d.guildId}/${c.id}`]);
+      ROOMS.push([n, esc(c.category), c.voice ? 'voice' : 'text', c.members.length ? 'LIVE' : '', c.locked, `https://discord.com/channels/${d.guildId}/${c.id}`]);
       sessions.push({ on: !!c.since, sec: c.since ? (Date.now() - c.since) / 1000 : 0 });
       lists[n] = c.members.map(m => [m.name, m.status, m.avatar]);
     });
     render();
-  } catch {}
+  } catch (e) { console.warn(e) }
 }
 live(); setInterval(live, 10000);
 </script>
