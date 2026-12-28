@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3limooo — مجتمع عليمو</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&family=Anton&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{background:#060608;color:#eee;font-family:Tajawal,sans-serif}
+h1,h2,h3{font-family:Cairo,sans-serif}
+.num{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
+.card{background:rgba(14,10,12,.75);backdrop-filter:blur(10px);border:1px solid rgba(220,38,38,.18);border-radius:1rem;padding:1.25rem;transition:.25s}
+.card:hover{border-color:#dc2626;box-shadow:0 0 22px rgba(153,27,27,.45)}
+.btn{display:inline-block;background:#dc2626;border-radius:.6rem;padding:.55rem 1rem;font-weight:700}
+.btn:hover{background:#991b1b}
+.ghost{background:transparent;border:1px solid #7f1d1d}
+.hl{outline:3px solid #dc2626;box-shadow:0 0 40px #dc2626}
+.hero-gradient{background:linear-gradient(to top,#060608,rgba(96,10,14,.55),rgba(6,6,8,.4))}
+section{scroll-margin-top:9rem}
+
+#banner{animation:ken 14s ease-in-out infinite alternate;translate:var(--px,0) var(--py,0)}
+@keyframes ken{from{scale:1.06}to{scale:1.16}}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,60,60,.28) 50%,transparent 60%) 200% 0/250% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-100% 0}}
+h1{animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 8px #991b1b}to{text-shadow:0 0 25px #dc2626,0 0 60px #dc2626}}
+h2{animation:glow 3s ease-in-out infinite alternate}
+.btn{transition:translate .2s,box-shadow .2s,background .2s}
+.btn:hover{translate:0 -3px;box-shadow:0 6px 22px #dc2626aa}
+.btn:active{scale:.94}
+nav a{transition:.2s}nav a:hover{color:#f87171;text-shadow:0 0 10px #dc2626}
+#gate:not(.hidden)>div{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;scale:.6;translate:0 40px}}
+.rv{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s}
+.rv.in{opacity:1;translate:0 0}
+#music{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{scale:1.15}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+#gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:scale .5s,filter .5s;filter:saturate(.8)}
+#gallery figure{overflow:hidden;padding:0}
+#gallery figure:hover img{scale:1.12;filter:saturate(1.3)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}.rv{opacity:1;translate:none}}
+#bg{position:fixed;inset:0;z-index:-1;background:url(photo1.gif) center/cover,url(background.jpg) center/cover;animation:ken 20s ease-in-out infinite alternate}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(127,13,20,.35),rgba(6,6,8,.72) 75%)}
+body{background:transparent}html{background:#060608}
+#splash{position:fixed;inset:0;z-index:55;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:1.5rem;text-align:center;background:radial-gradient(ellipse at 50% 30%,#3d080d,#060203 70%);transition:opacity .7s,scale .7s}
+#splash>:first-of-type{margin-top:auto}#splash>:last-child{margin-bottom:auto}
+#splash.out{opacity:0;scale:1.15;pointer-events:none}
+#splash i{position:fixed;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:float linear infinite alternate}
+@keyframes float{to{translate:30px -80px;opacity:.2}}
+.logo{width:min(228px,38vh);aspect-ratio:1;flex:none;border-radius:50%;border:3px solid #dc2626;overflow:hidden;display:grid;place-items:center;background:#12060a;box-shadow:0 0 60px #dc2626aa;animation:beat 3s ease-in-out infinite}
+.logo img{width:100%;height:100%;object-fit:cover}
+.big{font-family:Anton,sans-serif;font-size:clamp(4rem,14vw,7rem);line-height:1.2;background:linear-gradient(#fff 30%,#f87171,#b91c1c);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 25px #dc262699)}
+#progress{position:fixed;top:0;right:0;height:3px;width:0;background:#ef4444;box-shadow:0 0 10px #ef4444;z-index:58}
+#gallery figure{position:relative;min-height:170px;display:grid;place-items:center;cursor:pointer}
+#zoom{position:fixed;inset:0;z-index:57;background:#000e;display:grid;place-items:center;padding:1rem;cursor:zoom-out}
+#zoom.hidden{display:none}#zoom img{max-width:100%;max-height:90vh;animation:pop .4s}
+.pb{min-width:2.5rem;height:2.5rem;border-radius:99px;background:#ffffff12;display:inline-grid;place-items:center;font-size:.85rem;transition:.2s}
+.pb:hover{background:#dc262688;scale:1.1}.pb.on{background:#991b1b}
+#disc{background:repeating-radial-gradient(#111 0 3px,#2b2b2b 4px 5px);box-shadow:0 0 30px #dc262688;animation:spin 3s linear infinite paused}
+#eq b{width:4px;height:4px;border-radius:2px;background:#ef4444}
+.playing #disc{animation-play-state:running}
+.playing #eq b{animation:eq .6s ease-in-out infinite alternate}
+@keyframes spin{to{rotate:360deg}}@keyframes eq{to{height:24px}}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="progress"></div>
+<div id="splash">
+  <div class="logo"><img src="logo.png" alt="ALIMO" onerror="this.replaceWith('logo.png')"></div>
+  <div class="big">ALIMO</div>
+  <p class="text-zinc-400">منور مجتمع عليمو</p>
+  <div class="w-60 h-1 my-3 bg-white/10 rounded shrink-0"><div id="bar" class="h-full w-0 rounded bg-gradient-to-l from-red-900 to-red-500"></div></div>
+  <input id="splashName" maxlength="24" placeholder="اسمك (اختياري)" aria-label="اسمك" class="w-60 mb-3 rounded-lg bg-black/60 border border-red-900 p-2 text-center shrink-0">
+  <button id="splashGo" class="btn !px-10 !py-3 shrink-0">ادخل</button>
+  <p id="hint" class="text-xs text-zinc-500 mt-3">أو استنى ثواني وهندخلك لوحدنا</p>
+</div>
+<div id="zoom" class="hidden"><img alt="صورة مكبرة"></div>
+
+<div id="gate" class="hidden fixed inset-0 z-50 bg-black/90 grid place-items-center p-4">
+  <div class="card w-full max-w-sm text-center" role="dialog" aria-modal="true">
+    <h2 class="text-3xl font-black">أهلاً بيك في 3limooo 👑</h2>
+    <p class="my-3 text-zinc-400">اكتب اسمك عشان نرحب بيك</p>
+    <input id="nameIn" maxlength="24" placeholder="اسمك" class="w-full rounded-lg bg-black border border-red-900 p-3 text-center">
+    <button id="enter" class="btn w-full mt-3">دخول باسمي</button>
+    <button id="guest" class="btn ghost w-full mt-2">دخول سريع كزائر</button>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 bg-[#0e0a0c]/95 border-b border-red-950">
+  <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 p-3">
+    <a href="#top" class="flex items-center gap-2 text-2xl font-black num">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#dc2626"><path d="M3 7l5 4 4-7 4 7 5-4-2 12H5z"/></svg>3limooo</a>
+    <nav class="flex gap-4 text-sm"><a href="#about">عن عليمو</a><a href="#links">الروابط</a><a href="#rooms">رومات الديسكورد</a></nav>
+    <div class="flex items-center gap-2 text-sm"><span>أهلاً <b class="who text-red-400"></b></span><button id="rename" class="btn ghost !py-1">تغيير الاسم</button></div>
+  </div>
+  <div class="border-t border-red-950 bg-red-950/40">
+    <div class="relative max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3 p-2 text-sm">
+      <span><span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> 🏆 Marathon شغال الآن (LIVE)</span>
+      <b id="clock" class="num text-lg"></b>
+      <button id="goRoom" class="btn !py-1">دخول الروم مباشرة</button>
+      <button id="whoBtn" class="btn ghost !py-1" aria-expanded="false">المتواجدون (<span id="count"></span>)</button>
+      <a class="underline" href="https://discord.gg/alimo" target="_blank" rel="noopener">افتح الديسكورد</a>
+      <div id="drop" class="hidden absolute top-full mt-1 w-64 card !bg-[#0e0a0c] z-50"></div>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="max-w-6xl mx-auto px-4 space-y-14 pb-28">
+  <section class="pt-10 md:pt-16">
+    <div class="min-h-[45vh] grid place-items-center">
+      <div class="text-center">
+        <h1 class="num block text-6xl md:text-7xl font-black" style="font-family:Cairo">3limooo</h1>
+        <p class="text-2xl font-bold mt-3">منور يا <span class="who text-red-400"></span></p>
+        <p class="text-zinc-400 mt-2 mb-6">الكورة والجيمنج والسهرة كلها هنا.</p>
+        <div class="flex flex-wrap gap-3 justify-center">
+          <a class="btn !px-6 !py-3" href="https://discord.gg/alimo" target="_blank" rel="noopener">دخول الديسكورد</a>
+          <a class="btn ghost !px-6 !py-3" href="#rooms">استعراض الرومات</a>
+        </div>
+      </div>
+    </div>
+    <dl class="grid grid-cols-3 mt-10 border-y border-red-950 py-4 text-center">
+      <div><dt class="text-sm text-zinc-400">👥 الأعضاء</dt><dd class="num text-3xl font-bold">468</dd></div>
+      <div class="border-x border-red-950"><dt class="text-sm text-zinc-400">🚀 البوستات</dt><dd class="num text-3xl font-bold">42</dd></div>
+      <div><dt class="text-sm text-zinc-400">⚽ اهتمامنا</dt><dd class="text-xl font-bold leading-9">كورة وجيمنج</dd></div>
+    </dl>
+  </section>
+
+  <section id="about" class="card">
+    <h2 class="text-2xl font-black mb-2">عن عليمو</h2>
+    <p class="text-zinc-300 leading-8">مجتمع عربي لمحبي الكورة والألعاب. السيرفر فيه أقسام FRIST ALIMO و COMMUNITY ALIMO و VOICES ALIMO و حبايب عليمو، للدردشة واللعب ومتابعة الماتشات مع بعض.</p>
+  </section>
+
+  <section id="links" class="grid md:grid-cols-2 gap-4">
+    <a class="card" href="https://discord.gg/alimo" target="_blank" rel="noopener"><h3 class="text-xl font-black">سيرفر الديسكورد</h3><p class="text-zinc-400">ادخل الرومات واتكلم مع الشباب</p></a>
+    <a class="card" href="https://whatsapp.com/channel/0029Vb9fQFy4tRrvKANHep18" target="_blank" rel="noopener"><h3 class="text-xl font-black">قناة الواتساب</h3><p class="text-zinc-400">تابع أخبار عليمو أول بأول</p></a>
+  </section>
+
+  <section id="photos">
+    <h2 class="text-2xl font-black mb-3">صور المجتمع</h2>
+    <div id="gallery" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+  </section>
+
+  <section id="rooms">
+    <h2 class="text-2xl font-black mb-3">دليل الرومات</h2>
+    <div class="flex flex-wrap gap-2 mb-3">
+      <input id="q" placeholder="ابحث باسم الروم أو القسم" class="flex-1 min-w-[200px] rounded-lg bg-[#0e0a0c] border border-red-950 p-2">
+      <select id="type" class="rounded-lg bg-[#0e0a0c] border border-red-950 p-2"><option value="">الكل</option><option value="voice">صوتي</option><option value="text">كتابي</option></select>
+    </div>
+    <div id="tabs" class="flex flex-wrap gap-2 mb-4 text-sm"></div>
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+  <p class="text-center text-xs text-zinc-500">الموقع بيسجل اسمك ونقراتك ونوع جهازك لتحسين الخدمة.</p>
+<footer class="text-center py-6 border-t border-red-950"><p dir="ltr" class="num font-bold tracking-wide">Made by <span class="text-red-500">ALIMO Server</span></p></footer>
+</main>
+
+<button id="music" aria-label="مشغل الأغنية" class="btn fixed bottom-4 left-4 z-40 !rounded-full">🎵</button>
+<div id="player" dir="ltr" class="hidden fixed bottom-20 left-4 z-40 w-80 max-w-[calc(100vw-2rem)] rounded-3xl p-5 border border-red-900/60 bg-gradient-to-b from-[#2a080c] to-[#0e0a0c] shadow-[0_20px_60px_-10px_rgba(220,38,38,.6)] text-center">
+  <div id="disc" class="mx-auto w-28 h-28 rounded-full grid place-items-center"><span class="w-10 h-10 rounded-full bg-red-600 grid place-items-center">👑</span></div>
+  <p id="song" class="num font-bold mt-3"></p>
+  <div id="eq" class="flex justify-center items-end gap-1 h-6 my-2"></div>
+  <input id="seek" type="range" min="0" max="100" value="0" aria-label="تقديم" class="w-full accent-red-600">
+  <div class="num flex justify-between text-xs text-zinc-400"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+  <div class="flex justify-center items-center gap-2 my-3">
+    <button class="pb" data-p="prev" aria-label="السابقة">⏮</button>
+    <button class="pb" data-p="back" aria-label="رجوع 10 ثواني">-10</button>
+    <button class="pb !w-14 !h-14 !bg-red-600 text-xl" id="play" data-p="play" aria-label="تشغيل أو إيقاف مؤقت">▶</button>
+    <button class="pb" data-p="fwd" aria-label="تقديم 10 ثواني">+10</button>
+    <button class="pb" data-p="next" aria-label="التالية">⏭</button>
+  </div>
+  <div class="flex items-center gap-2">
+    <button class="pb" data-p="mute" id="mute" aria-label="كتم الصوت">🔊</button>
+    <input id="vol" type="range" min="0" max="100" aria-label="مستوى الصوت" class="flex-1 accent-red-600">
+    <span id="pct" class="num text-xs w-9"></span>
+  </div>
+  <div class="flex justify-center gap-2 mt-3">
+    <button class="pb" data-p="stop" aria-label="إيقاف">⏹</button>
+    <button class="pb" data-p="loop" id="loop" aria-label="تكرار">🔁</button>
+  </div>
+  <p id="err" role="status" class="text-xs text-red-400 mt-2" dir="rtl"></p>
+  <div id="embed"></div>
+  <audio id="audio" preload="metadata" loop></audio>
+</div>
+<div id="toast" role="status" class="hidden fixed bottom-4 right-4 z-50 btn"></div>
+
+<script>
+// ===== إعدادات تعدلها بنفسك =====
+const BANNER_URL = '';
+const EMBED_URL  = '';   // رابط iframe من Audio.com
+const LOG_API    = '';   // اختياري: رابط API لاستقبال السجل
+const INVITE     = 'https://discord.gg/alimo';
+const MEMBERS = [['عليمو','Host'],['عضو 2','Speaking'],['عضو 3','Speaking'],['عضو 4','Muted'],['عضو 5','Muted'],['عضو 6','Deafened'],['عضو 7','AFK'],['عضو 8','AFK']];
+// [الاسم، القسم، النوع، الشارة، مقفول، رابط الروم]
+const ROOMS = [
+ ['🏆 · Marathon','VOICES ALIMO','voice','LIVE',false,INVITE],
+ ['📢 · الإعلانات','FRIST ALIMO','text','مهم',false,INVITE],
+ ['📜 · القوانين','FRIST ALIMO','text','اقرأ',false,INVITE],
+ ['💬 · الشات العام','COMMUNITY ALIMO','text','عام',false,INVITE],
+ ['⚽ · كورة','COMMUNITY ALIMO','text','ماتشات',false,INVITE],
+ ['🎮 · Gaming','VOICES ALIMO','voice','ألعاب',false,INVITE],
+ ['❤️ · قعدة الحبايب','حبايب عليمو','voice','VIP',true,INVITE]
+];
+// ================================
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const store = {
+  get(k){ try { return localStorage.getItem(k) } catch { return null } },
+  set(k,v){ try { localStorage.setItem(k,v) } catch {} }
+};
+const json = (k,d) => { try { return JSON.parse(store.get(k)) || d } catch { return d } };
+
+let name = store.get('alimoo_name') || '', tab = 'الكل';
+const sessions = ROOMS.map((r,i) => ({ on: r[2]==='voice', sec: i ? 3600 : 160*3600+30*60+8 }));
+const lists = json('alimoo_members', {});
+const members = i => lists[ROOMS[i][0]] || (i ? [] : MEMBERS);
+const fmt = s => [s/3600, s%3600/60, s%60].map(n => String(Math.floor(n)).padStart(2,'0')).join(':');
+
+function log(action, target){
+  const entry = { name: name || 'زائر', action, target, device: navigator.userAgent, time: new Date().toISOString() };
+  store.set('alimoo_owner_logs_v1', JSON.stringify([...json('alimoo_owner_logs_v1', []), entry].slice(-300)));
+  if (LOG_API && navigator.sendBeacon) navigator.sendBeacon(LOG_API, JSON.stringify(entry));
+}
+function toast(m){ $('toast').textContent = m; $('toast').classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.add('hidden'), 2000) }
+const lock = '<p>🔒 الأسماء للمسجلين فقط</p><button class="btn !py-1 mt-2" data-a="gate">سجّل اسمك للمشاهدة</button>';
+const row = m => `${esc(m[0])} <small class="num text-red-400">${esc(m[1])}</small>`;
+
+function render(){
+  document.querySelectorAll('.who').forEach(e => e.textContent = name || 'زائر');
+  $('count').textContent = members(0).length;
+  $('drop').innerHTML = name ? members(0).map(m => `<p>${row(m)}</p>`).join('') || 'الروم فاضي' : lock;
+  $('tabs').innerHTML = ['الكل','FRIST ALIMO','COMMUNITY ALIMO','VOICES ALIMO','حبايب عليمو']
+    .map(t => `<button class="btn !py-1 ${t===tab?'':'ghost'}" data-a="tab" data-v="${t}">${t}</button>`).join('');
+  const q = $('q').value.trim().toLowerCase(), type = $('type').value;
+  $('grid').innerHTML = ROOMS.map((r,i) => {
+    const [n,cat,kind,badge,locked,url] = r;
+    if ((tab!=='الكل' && tab!==cat) || (type && type!==kind) || !(n+cat).toLowerCase().includes(q)) return '';
+    let voice = '';
+    if (kind==='voice') voice = `<div class="border-t border-red-950 mt-3 pt-3 text-sm">
+      <p>وقت التشغيل: <b class="num" data-t="${i}">${fmt(sessions[i].sec)}</b></p>` + (name ? `
+      <ul class="my-2">${members(i).map((m,j) => `<li>${row(m)} <button data-a="del" data-i="${i}" data-v="${j}" aria-label="إزالة">✕</button></li>`).join('') || '<li>لسه مفيش حد، ضيف أول عضو</li>'}</ul>
+      <button class="underline" data-a="add" data-i="${i}">+ إضافة عضو</button> ·
+      <button class="underline" data-a="run" data-i="${i}">${sessions[i].on?'إيقاف الجلسة':'تشغيل الجلسة'}</button>` : lock) + '</div>';
+    return `<article class="card" id="room${i}">
+      <div class="flex justify-between gap-2"><h3 class="font-bold">${n}</h3><span class="text-xs text-red-400">${badge}</span></div>
+      <p class="text-sm text-zinc-400">${cat} · ${kind==='voice'?'صوتي':'كتابي'} · ${locked?'🔒 مقفول':'🔓 مفتوح'}</p>
+      <div class="flex gap-2 mt-3"><a class="btn !py-1" href="${url}" target="_blank" rel="noopener" data-a="join" data-i="${i}">دخول الروم</a>
+      <button class="btn ghost !py-1" data-a="copy" data-i="${i}">نسخ الرابط</button></div>${voice}</article>`;
+  }).join('') || '<p>مفيش روم بالبحث ده، جرّب كلمة تانية.</p>';
+}
+
+function enter(n){ name = n; store.set('alimoo_name', n); store.set('alimoo_seen','1'); $('gate').classList.add('hidden'); log('enter', n ? 'name' : 'guest'); render() }
+const openGate = () => { $('gate').classList.remove('hidden'); $('nameIn').value = name; $('nameIn').focus() };
+$('enter').onclick = () => { const v = $('nameIn').value.trim(); v && v!=='زائر' ? enter(v) : toast('اكتب اسمك الأول') };
+$('nameIn').onkeydown = e => { if (e.key==='Enter') $('enter').click() };
+$('guest').onclick = () => enter('');
+$('rename').onclick = openGate;
+$('q').oninput = render; $('type').onchange = render;
+$('whoBtn').onclick = () => $('whoBtn').setAttribute('aria-expanded', !$('drop').classList.toggle('hidden'));
+$('music').onclick = () => $('player').classList.toggle('hidden');
+$('goRoom').onclick = () => {
+  tab='الكل'; $('q').value=''; $('type').value=''; render();
+  const c = $('room0'); c.scrollIntoView({behavior:'smooth', block:'center'});
+  c.classList.add('hl'); setTimeout(() => c.classList.remove('hl'), 2500);
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('a,button'); if (!el) return;
+  const {a, i, v} = el.dataset;
+  log(a || 'click', i !== undefined ? ROOMS[i][0] : el.textContent.trim());
+  if (!a || a==='join') return;
+  if (a==='gate') return openGate();
+  if (a==='tab') tab = v;
+  if (a==='copy') return navigator.clipboard?.writeText(ROOMS[i][5]).then(() => toast('اتنسخ الرابط ✅'), () => toast('تعذر النسخ')) ?? toast('تعذر النسخ');
+  if (a==='run') sessions[i].on = !sessions[i].on;
+  if (a==='add' || a==='del') {
+    const list = [...members(+i)];
+    if (a==='add') { const n = prompt('اسم العضو؟')?.trim(); if (!n) return; list.push([n,'Speaking']) }
+    else list.splice(+v,1);
+    lists[ROOMS[i][0]] = list; store.set('alimoo_members', JSON.stringify(lists));
+  }
+  render();
+});
+
+setInterval(() => {
+  sessions.forEach((s,i) => { if (s.on) s.sec++; const el = document.querySelector(`[data-t="${i}"]`); if (el) el.textContent = fmt(s.sec) });
+  $('clock').textContent = fmt(sessions[0].sec);
+}, 1000);
+
+if (BANNER_URL) { const b = $('banner'); b.onload = () => b.classList.remove('hidden'); b.onerror = () => b.remove(); b.src = BANNER_URL }
+if (EMBED_URL) $('embed').innerHTML = `<iframe src="${esc(EMBED_URL)}" class="w-full h-36 mb-2" allow="autoplay" title="Ransom"></iframe>`;
+document.addEventListener('pointerdown', e => { if (!EMBED_URL && !e.target.closest('#player,#music')) $('audio').play().catch(() => {}) }, {once:true});
+
+$('clock').textContent = fmt(sessions[0].sec);
+render();
+
+let done = false, passed = 0;
+document.body.style.overflow = 'hidden';
+for (let i=0;i<40;i++) { const d = document.createElement('i'), z = 2+Math.random()*4;
+  d.style.cssText = `width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${3+Math.random()*5}s`; $('splash').prepend(d) }
+$('splashName').value = name;
+const go = () => {
+  if (done) return; done = true; clearInterval(auto);
+  const v = $('splashName').value.trim(); enter(v === 'زائر' ? '' : v);
+  document.body.style.overflow = ''; $('splash').classList.add('out');
+  setTimeout(() => { $('splash').remove(); reveal() }, 700);
+};
+const auto = setInterval(() => { passed += 100; $('bar').style.width = passed/60+'%'; if (passed >= 6000) go() }, 100);
+$('splashName').onfocus = () => { clearInterval(auto); $('hint').textContent = 'اكتب اسمك ودوس ادخل' };
+$('splashName').onkeydown = e => { if (e.key === 'Enter') go() };
+$('splashGo').onclick = go;
+
+// ===== الصور: photo1 لحد photo5 =====
+for (let n = 1; n <= 5; n++) {
+  const fig = document.createElement('figure'), img = new Image(), exts = ['jpg','png','jpeg','webp'];
+  fig.className = 'card'; fig.textContent = `photo${n}`; img.alt = `photo ${n}`; let k = 0;
+  img.onload = () => fig.replaceChildren(img);
+  img.onerror = () => { if (++k < exts.length) img.src = `photo${n}.${exts[k]}` };
+  img.src = `photo${n}.jpg`;
+  fig.onclick = () => { if (!img.naturalWidth) return; $('zoom').firstElementChild.src = img.src; $('zoom').classList.remove('hidden') };
+  $('gallery').append(fig);
+}
+$('zoom').onclick = () => $('zoom').classList.add('hidden');
+addEventListener('keydown', e => { if (e.key === 'Escape') $('zoom').classList.add('hidden') });
+
+// ===== ظهور الأقسام مع النزول =====
+const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e,i) => { setTimeout(() => e.target.classList.add('in'), i*120); io.unobserve(e.target) }));
+const reveal = () => document.querySelectorAll('main h2, #about, #links > a, #gallery figure, #grid article, main > section:first-child').forEach(el => { el.classList.add('rv'); io.observe(el) });
+addEventListener('scroll', () => $('progress').style.width = scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%', {passive:true});
+
+// ===== أنيميشن الماوس وإمالة الكروت =====
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cv = document.createElement('canvas'); cv.id = 'fx'; document.body.append(cv);
+  const ctx = cv.getContext('2d'), dots = [], mouse = {x:-99,y:-99}, ring = {x:-99,y:-99};
+  const size = () => { cv.width = innerWidth; cv.height = innerHeight }; size(); addEventListener('resize', size);
+  const spark = (x,y,count,speed) => { for (let i=0;i<count;i++) dots.push({x,y,vx:(Math.random()-.5)*speed,vy:(Math.random()-.5)*speed,life:1,r:2+Math.random()*3}) };
+  const tiltSel = 'article.card, #links .card, #about, #gallery figure';
+  let tilted;
+  const reset = () => { if (tilted) tilted.style.transform = ''; tilted = null };
+  addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY; spark(mouse.x, mouse.y, 2, 1.5);
+    $('banner')?.style.setProperty('--px', (e.clientX/innerWidth-.5)*-20+'px');
+    $('banner')?.style.setProperty('--py', (e.clientY/innerHeight-.5)*-20+'px');
+    const c = e.pointerType==='mouse' && e.target.closest?.(tiltSel);
+    if (c !== tilted) reset();
+    if (c) { tilted = c; const b = c.getBoundingClientRect();
+      c.style.transform = `perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${-((e.clientY-b.top)/b.height-.5)*10}deg)` }
+  });
+  addEventListener('pointerdown', e => spark(e.clientX, e.clientY, 30, 9));
+  document.documentElement.addEventListener('pointerleave', () => { reset(); mouse.x = mouse.y = -99 });
+  (function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ring.x += (mouse.x-ring.x)*.15; ring.y += (mouse.y-ring.y)*.15;
+    ctx.shadowColor = ctx.strokeStyle = ctx.fillStyle = '#dc2626'; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.arc(ring.x, ring.y, 16, 0, 7); ctx.lineWidth = 2; ctx.stroke();
+    for (let i=dots.length-1;i>=0;i--) { const d = dots[i]; d.x+=d.vx; d.y+=d.vy; d.life-=.025;
+      if (d.life<=0) { dots.splice(i,1); continue }
+      ctx.globalAlpha = d.life; ctx.beginPath(); ctx.arc(d.x, d.y, d.r*d.life, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1; requestAnimationFrame(loop);
+  })();
+}
+
+// ===== مشغل الأغاني =====
+const TRACKS = [['Ransom - Lil Tecca','ransom.mp3'], ['أغنية 2','song2.mp3'], ['أغنية 3','song3.mp3']];
+const au = $('audio'); let track = 0;
+const time = t => isFinite(t) ? `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}` : '0:00';
+const play = () => au.play().catch(() => {});
+function load(n){ track = (n+TRACKS.length)%TRACKS.length; $('err').textContent = ''; $('song').textContent = TRACKS[track][0]; au.src = TRACKS[track][1]; $('seek').value = 0; $('cur').textContent = $('dur').textContent = '0:00' }
+function showVol(){ const v = au.muted ? 0 : Math.round(au.volume*100); $('vol').value = v; $('pct').textContent = v+'%'; $('mute').textContent = v ? '🔊' : '🔇' }
+for (let i=0;i<16;i++) { const b = document.createElement('b'); b.style.animationDelay = -Math.random()+'s'; $('eq').append(b) }
+const saved = Number(store.get('alimoo_vol') ?? .45); au.volume = saved >= 0 && saved <= 1 ? saved : .45;
+load(0); showVol(); $('loop').classList.add('on');
+au.onvolumechange = () => { showVol(); store.set('alimoo_vol', au.volume) };
+au.onplay = au.onpause = () => { $('play').textContent = au.paused ? '▶' : '⏸'; $('player').classList.toggle('playing', !au.paused) };
+au.onloadedmetadata = () => $('dur').textContent = time(au.duration);
+au.ontimeupdate = () => { $('cur').textContent = time(au.currentTime); $('seek').value = au.currentTime/au.duration*100 || 0 };
+au.onerror = () => { $('err').textContent = `الملف ${TRACKS[track][1]} مش موجود جنب الصفحة` };
+au.onended = () => { load(track+1); play() };
+$('seek').oninput = e => { if (au.duration) au.currentTime = e.target.value/100*au.duration };
+$('vol').oninput = e => { au.muted = false; au.volume = e.target.value/100 };
+$('player').addEventListener('click', e => {
+  const act = e.target.closest('[data-p]')?.dataset.p; if (!act) return;
+  if (act==='play') au.paused ? play() : au.pause();
+  if (act==='stop') { au.pause(); au.currentTime = 0 }
+  if (act==='back') au.currentTime = Math.max(0, au.currentTime-10);
+  if (act==='fwd' && au.duration) au.currentTime = Math.min(au.duration, au.currentTime+10);
+  if (act==='prev' || act==='next') { load(track + (act==='next' ? 1 : -1)); play() }
+  if (act==='mute') au.muted = !au.muted;
+  if (act==='loop') { au.loop = !au.loop; $('loop').classList.toggle('on', au.loop) }
+});
+</script>
+</body>
+</html>
