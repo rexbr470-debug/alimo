@@ -223,7 +223,7 @@ function log(action, target){
 }
 function toast(m){ $('toast').textContent = m; $('toast').classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.add('hidden'), 2000) }
 const lock = '<p>🔒 الأسماء للمسجلين فقط</p><button class="btn !py-1 mt-2" data-a="gate">سجّل اسمك للمشاهدة</button>';
-const row = m => `${esc(m[0])} <small class="num text-red-400">${esc(m[1])}</small>`;
+const row = m => `${m[2] ? `<img src="${esc(m[2])}" alt="" class="inline w-6 h-6 rounded-full object-cover"> ` : ''}${esc(m[0])} <small class="num text-red-400">${esc(m[1])}</small>`;
 
 function render(){
   document.querySelectorAll('.who').forEach(e => e.textContent = name || 'زائر');
@@ -388,6 +388,28 @@ $('player').addEventListener('click', e => {
   if (act==='mute') au.muted = !au.muted;
   if (act==='loop') { au.loop = !au.loop; $('loop').classList.toggle('on', au.loop) }
 });
+</script>
+<script>
+// ربط الموقع بالبوت
+async function live() {
+  try {
+    const r = await fetch('/api/public'); if (!r.ok) return;
+    const d = await r.json(); if (!d.rooms.length) return;
+    if (!$('liveCss')) document.head.insertAdjacentHTML('beforeend', '<style id="liveCss">[data-a=add],[data-a=del],[data-a=run]{display:none}</style>');
+    d.rooms.sort((a, b) => /marathon/i.test(b.name) - /marathon/i.test(a.name));
+    ROOMS.length = sessions.length = 0;
+    for (const k in lists) delete lists[k];
+    MEMBERS.length = 0;
+    d.rooms.forEach(c => {
+      const n = esc(c.name);
+      ROOMS.push([n, esc(c.category), c.voice ? 'voice' : 'text', c.members.length ? 'LIVE' : '', false, `https://discord.com/channels/${d.guildId}/${c.id}`]);
+      sessions.push({ on: !!c.since, sec: c.since ? (Date.now() - c.since) / 1000 : 0 });
+      lists[n] = c.members.map(m => [m.name, m.status, m.avatar]);
+    });
+    render();
+  } catch {}
+}
+live(); setInterval(live, 10000);
 </script>
 </body>
 </html>
